@@ -21,7 +21,7 @@ Check it works: open http://localhost:4000/api/health, or http://localhost:5173/
 
 Run the tests with `npm test`.
 
-The Docker database listens on port **5433** (not the usual 5432), so it won't clash with a Postgres already installed on your machine.
+The Docker database listens on port **54320** (not the usual 5432), so it won't clash with a Postgres already installed on your machine.
 
 Using a local Postgres instead of Docker? Create `osha_dev` and `osha_test` databases and update the two URLs in `server/.env`.
 
