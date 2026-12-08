@@ -1,23 +1,19 @@
-import { Routes, Route, Link } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
+import Navbar from './components/layout/Navbar.jsx';
+import ProtectedRoute from './components/auth/ProtectedRoute.jsx';
 import HomePage from './pages/HomePage.jsx';
 import SearchResultsPage from './pages/SearchResultsPage.jsx';
 import CompanyProfilePage from './pages/CompanyProfilePage.jsx';
 import InspectionDetailPage from './pages/InspectionDetailPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import SignupPage from './pages/SignupPage.jsx';
+import AccountPage from './pages/AccountPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 
 function App() {
   return (
     <div>
-      <nav className="navbar">
-        <Link to="/" className="nav-brand">OSHA Safety Intelligence</Link>
-        <div className="nav-links">
-          <Link to="/search">Search</Link>
-          <Link to="/login">Log in</Link>
-          <Link to="/signup">Sign up</Link>
-        </div>
-      </nav>
+      <Navbar />
 
       <main className="container">
         <Routes>
@@ -29,6 +25,11 @@ function App() {
 
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
+
+          <Route
+            path="/account"
+            element={<ProtectedRoute><AccountPage /></ProtectedRoute>}
+          />
 
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
